@@ -1,0 +1,25 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+
+# Local data downloads
+data/external/*
+!data/external/README.md
+
+# Local scratch data
+data/interim/*
+!data/interim/README.md
+data/processed/
+
+# Generated outputs
+results/metrics/
+results/tables/
+results/figures/
+results/case_studies/
+results/.cache/
+results/.mplconfig/
+
+# Notebook and tool state
+.ipynb_checkpoints/

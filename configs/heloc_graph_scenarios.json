@@ -1,0 +1,51 @@
+{
+  "dataset": "heloc",
+  "graph_variables": [
+    "MSinceOldestTradeOpen",
+    "NumInqLast6M",
+    "NetFractionRevolvingBurden",
+    "NetFractionInstallBurden",
+    "NumBank2NatlTradesWHighUtilization",
+    "PercentTradesWBalance"
+  ],
+  "graphs": [
+    {
+      "id": "graph_1_burden_chain",
+      "description": "Baseline HELOC burden chain graph.",
+      "purpose": "Treats credit-history maturity and recent inquiries as upstream of revolving and installment burden indicators.",
+      "edges": [
+        ["MSinceOldestTradeOpen", "NetFractionRevolvingBurden"],
+        ["NumInqLast6M", "NetFractionRevolvingBurden"],
+        ["NetFractionRevolvingBurden", "NumBank2NatlTradesWHighUtilization"],
+        ["NetFractionRevolvingBurden", "PercentTradesWBalance"],
+        ["NetFractionInstallBurden", "PercentTradesWBalance"]
+      ]
+    },
+    {
+      "id": "graph_2_utilization_mediation",
+      "description": "Utilization-mediation graph.",
+      "purpose": "Treats high-utilization trades as a stronger mediator between revolving burden and portfolio balance indicators.",
+      "edges": [
+        ["MSinceOldestTradeOpen", "NetFractionRevolvingBurden"],
+        ["NumInqLast6M", "NetFractionRevolvingBurden"],
+        ["NetFractionRevolvingBurden", "NumBank2NatlTradesWHighUtilization"],
+        ["NumBank2NatlTradesWHighUtilization", "PercentTradesWBalance"],
+        ["NetFractionInstallBurden", "PercentTradesWBalance"]
+      ]
+    },
+    {
+      "id": "graph_3_parallel_burdens",
+      "description": "Parallel-burden graph.",
+      "purpose": "Treats revolving and installment burden as parallel downstream results of broader credit activity rather than as a single chain.",
+      "edges": [
+        ["MSinceOldestTradeOpen", "NetFractionRevolvingBurden"],
+        ["MSinceOldestTradeOpen", "NetFractionInstallBurden"],
+        ["NumInqLast6M", "NetFractionRevolvingBurden"],
+        ["NumInqLast6M", "NetFractionInstallBurden"],
+        ["NetFractionRevolvingBurden", "NumBank2NatlTradesWHighUtilization"],
+        ["NetFractionRevolvingBurden", "PercentTradesWBalance"]
+      ]
+    }
+  ]
+}
+

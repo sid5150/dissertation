@@ -1,0 +1,22 @@
+feature,meaning,actionability_category,allowed_change_rule,causal_note
+checking_status,Checking account status,directly_actionable,May improve gradually through balance management,Financial-condition indicator that may also reflect broader economic capacity
+duration_months,Loan duration in months,non_actionable_derived,Do not directly recommend changing an already-issued loan term,Decision-context variable rather than a borrower intervention lever
+credit_history,Historical credit behavior,conditionally_actionable,May change only through longer-run repayment behavior improvement,Partly downstream of earlier financial conditions
+purpose,Loan purpose category,non_actionable_derived,Do not treat as a direct recourse target,Contextual application attribute rather than a practical intervention
+credit_amount,Requested or active credit amount,conditionally_actionable,Allow only with caution and practical justification,Closely linked to affordability and financial need
+savings_status,Savings status,directly_actionable,Increase allowed within realistic bounds,Often downstream of employment stability or income capacity
+employment_since,Employment duration,high_effort,Longer duration is possible only over time,Upstream economic-capacity indicator
+installment_rate,Installment burden ratio,conditionally_actionable,May improve through debt repayment or restructuring,Depends on credit amount and repayment capacity
+personal_status,Personal status category,immutable,No direct change allowed,Background contextual factor
+other_parties,Presence of guarantor or other parties,conditionally_actionable,Only allow with strong caution,May require external support rather than direct individual action
+residence_since,Years at current residence,high_effort,Longer duration changes only over time,Stability-related contextual variable
+property_magnitude,Property or asset status,high_effort,Changes possible only over longer horizon,Asset condition reflects broader socio-economic position
+age,Applicant age,immutable,No direct change allowed,Upstream contextual factor
+other_payment_plans,Other payment plan status,conditionally_actionable,May change through debt restructuring or formal plan changes,Linked to broader financial obligations
+housing,Housing status,high_effort,Do not treat as short-term recourse,Slow-changing socio-economic condition
+existing_credits,Number of existing credits,conditionally_actionable,May decrease through account closure or repayment over time,Connected to broader borrowing profile
+job,Job category,high_effort,Do not treat as short-term recourse,Upstream socio-economic factor
+num_dependents,Number of dependents,immutable,No direct change allowed,Personal background variable
+own_telephone,Telephone ownership status,non_actionable_derived,Do not treat as meaningful recourse target,Weak practical relevance for borrower-facing intervention
+foreign_worker,Foreign worker indicator,immutable,No direct change allowed,Background/legal-status variable
+

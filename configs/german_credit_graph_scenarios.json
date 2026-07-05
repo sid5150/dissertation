@@ -1,0 +1,52 @@
+{
+  "dataset": "german_credit",
+  "graph_variables": [
+    "age",
+    "personal_status",
+    "employment_since",
+    "savings_status",
+    "credit_amount",
+    "installment_rate"
+  ],
+  "graphs": [
+    {
+      "id": "graph_1_baseline_capacity",
+      "description": "Baseline economic-capacity graph.",
+      "purpose": "Default structural interpretation for trustworthy recourse evaluation.",
+      "edges": [
+        ["age", "employment_since"],
+        ["personal_status", "employment_since"],
+        ["employment_since", "savings_status"],
+        ["employment_since", "credit_amount"],
+        ["savings_status", "credit_amount"],
+        ["credit_amount", "installment_rate"]
+      ]
+    },
+    {
+      "id": "graph_2_savings_mediation",
+      "description": "Savings-mediation graph.",
+      "purpose": "Tests whether savings-centered recommendations remain coherent when savings plays a stronger mediating role.",
+      "edges": [
+        ["age", "employment_since"],
+        ["personal_status", "employment_since"],
+        ["employment_since", "savings_status"],
+        ["savings_status", "credit_amount"],
+        ["savings_status", "installment_rate"],
+        ["credit_amount", "installment_rate"]
+      ]
+    },
+    {
+      "id": "graph_3_parallel_indicators",
+      "description": "Parallel financial indicators graph.",
+      "purpose": "Tests whether recourse remains acceptable when burden and amount indicators are treated as parallel descendants of economic capacity.",
+      "edges": [
+        ["age", "employment_since"],
+        ["personal_status", "employment_since"],
+        ["employment_since", "savings_status"],
+        ["employment_since", "credit_amount"],
+        ["employment_since", "installment_rate"]
+      ]
+    }
+  ]
+}
+

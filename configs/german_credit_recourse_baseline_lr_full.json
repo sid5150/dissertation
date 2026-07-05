@@ -1,0 +1,16 @@
+{
+  "dataset": {
+    "name": "german_credit",
+    "target_column": "class"
+  },
+  "model": {
+    "name": "logistic_regression",
+    "params": {
+      "max_iter": 1000,
+      "solver": "lbfgs"
+    }
+  },
+  "actionability_table_path": "configs/german_credit_actionability.csv",
+  "output_path": "results/case_studies/german_credit_lr_nearest_positive_recourse_full.json"
+}
+

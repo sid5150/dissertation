@@ -1,0 +1,24 @@
+feature,meaning,actionability_category,allowed_change_rule,causal_note
+ExternalRiskEstimate,External risk estimate summary,non_actionable_derived,Do not directly recommend changing a summary score,Model-facing aggregate indicator
+MSinceOldestTradeOpen,Months since oldest trade opened,high_effort,Changes only over long horizon,Long-run credit history variable
+MSinceMostRecentTradeOpen,Months since most recent trade opened,conditionally_actionable,Interpret cautiously as a timing-related indicator,Depends on broader credit activity
+AverageMInFile,Average months in file,high_effort,Changes only over time,Long-run credit profile measure
+NumSatisfactoryTrades,Number of satisfactory trades,conditionally_actionable,Improves only through sustained repayment behavior,Downstream repayment-performance indicator
+NumTrades60Ever2DerogPubRec,Trades ever 60 days delinquent,conditionally_actionable,Can improve only gradually through credit repair,Behavioral history variable
+NumTrades90Ever2DerogPubRec,Trades ever 90 days delinquent,conditionally_actionable,Can improve only gradually through credit repair,Behavioral history variable
+PercentTradesNeverDelq,Percent of trades never delinquent,conditionally_actionable,Improves only through longer-run repayment behavior,Downstream payment-history indicator
+MSinceMostRecentDelq,Months since most recent delinquency,conditionally_actionable,Longer interval improves only over time,Downstream repayment-history variable
+MaxDelq2PublicRecLast12M,Max delinquency or public record last 12 months,conditionally_actionable,Can improve only over time and behavior change,Behavioral risk summary
+NumTotalTrades,Total number of trades,high_effort,Do not treat as a short-term recourse lever,Credit profile scale variable
+NumTradesOpeninLast12M,Trades opened in last 12 months,conditionally_actionable,Reduce only by avoiding new credit activity,Behavior/timing indicator
+PercentInstallTrades,Percent installment trades,non_actionable_derived,Do not directly recommend changing portfolio composition summary,Portfolio-composition indicator
+MSinceMostRecentInqexcl7days,Months since recent inquiry excluding 7 days,conditionally_actionable,Improves mainly by avoiding fresh inquiries over time,Downstream activity timing variable
+NumInqLast6M,Number of inquiries last 6 months,conditionally_actionable,Reduce mainly by avoiding new applications,Behavior/timing indicator
+NumInqLast6Mexcl7days,Number of inquiries last 6 months excluding 7 days,conditionally_actionable,Reduce mainly by avoiding new applications,Behavior/timing indicator
+NetFractionRevolvingBurden,Net revolving utilization burden,directly_actionable,Reduce through repayment or utilization management,Primary borrower-facing intervention lever
+NetFractionInstallBurden,Net installment burden,conditionally_actionable,May improve through repayment or restructuring,Often downstream of debt obligations
+NumRevolvingTradesWBalance,Revolving trades with balance,conditionally_actionable,Can improve through debt repayment over time,Linked to outstanding revolving debt
+NumInstallTradesWBalance,Installment trades with balance,conditionally_actionable,Can improve through repayment over time,Linked to outstanding installment debt
+NumBank2NatlTradesWHighUtilization,Bank or national trades with high utilization,directly_actionable,Reduce through targeted utilization reduction,Behavioral-credit burden indicator
+PercentTradesWBalance,Percent of trades with balance,conditionally_actionable,May improve through broader debt reduction,Portfolio-level debt indicator
+
